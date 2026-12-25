@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Искусство на память — тренажёр</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">И</span>
+      <span>Искусство <em>на память</em></span>
+    </a>
+    <span class="header-note">История искусства</span>
+  </header>
+  <main>
+    <section id="home" class="home">
+      <div class="intro">
+        <p class="eyebrow">Тренажёр для подготовки</p>
+        <h1>Узнаёшь это<br>произведение?</h1>
+        <p>Повтори эпохи, стили и названия по изображениям из учебного архива.</p>
+        <div class="facts"><span><strong id="total-count">164</strong> изображения</span><span><strong id="topic-count">15</strong> тем</span></div>
+        <div class="cover" aria-hidden="true"><img id="cover-image" src="images/049.webp" alt=""><span>Смотри. Вспоминай. Запоминай.</span></div>
+      </div>
+      <div class="setup panel">
+        <h2>Настрой тренировку</h2>
+        <form id="setup-form">
+          <fieldset>
+            <legend>1. Режим</legend>
+            <div class="mode-options">
+              <label class="mode"><input type="radio" name="mode" value="choice" checked><span><strong>Выбрать ответ</strong><small>4 варианта названия</small></span></label>
+              <label class="mode"><input type="radio" name="mode" value="typing"><span><strong>Написать ответ</strong><small>Без подсказок</small></span></label>
+            </div>
+          </fieldset>
+          <label class="field-label" for="topic">2. Тема</label>
+          <select id="topic"><option value="all">Все темы</option></select>
+          <label class="field-label" for="limit">3. Количество вопросов</label>
+          <select id="limit"><option value="all">Все изображения темы</option><option value="10">10 вопросов</option><option value="20">20 вопросов</option><option value="40">40 вопросов</option></select>
+          <button type="submit" class="primary start">Начать тренировку <span aria-hidden="true">→</span></button>
+          <p id="available" class="hint"></p>
+        </form>
+      </div>
+    </section>
+    <section id="quiz" hidden>
+      <div class="quiz-top">
+        <button id="back-home" class="text-btn" type="button">← Настройки</button>
+        <span id="quiz-mode" class="mode-label"></span>
+      </div>
+      <div class="status">
+        <div><strong id="progress-label"></strong><p id="progress-topic"></p></div>
+        <div class="score"><span class="good" id="correct-count">0 верно</span><span class="bad" id="wrong-count">0 ошибок</span></div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Прогресс тренировки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
+      <div class="quiz-grid">
+        <div class="art-panel">
+          <img id="art-image" alt="Изображение для определения названия">
+          <button id="zoom" type="button" class="zoom" aria-label="Открыть изображение крупнее">⌕ <span>Увеличить</span></button>
+        </div>
+        <div class="panel answer-panel">
+          <p class="eyebrow">Вопрос</p>
+          <h2 id="question-title">Как называется это произведение?</h2>
+          <div id="choices" class="choices"></div>
+          <form id="typing-form" hidden>
+            <label for="answer-input" class="sr-only">Название произведения</label>
+            <textarea id="answer-input" rows="3" placeholder="Напиши название произведения…" autocomplete="off" spellcheck="false"></textarea>
+            <button type="submit" class="primary" id="check-answer">Проверить ответ</button>
+            <button type="button" id="skip" class="text-btn">Не помню — показать ответ</button>
+          </form>
+          <div id="feedback" aria-live="polite" hidden>
+            <p id="feedback-label"></p><p id="feedback-answer"></p>
+            <button id="self-correct" class="text-btn" hidden>Засчитать мой ответ как верный</button>
+          </div>
+          <button type="button" id="next" class="primary next" hidden>Следующий вопрос <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="results panel" hidden>
+      <p class="eyebrow">Тренировка завершена</p>
+      <h1 id="result-title">Результат</h1>
+      <div class="result-stats">
+        <div><strong id="result-score"></strong><span>верных ответов</span></div>
+        <div><strong id="result-percent"></strong><span>точность</span></div>
+        <div><strong id="result-errors"></strong><span>ошибок</span></div>
+      </div>
+      <div class="result-actions">
+        <button id="retry-wrong" class="primary">Повторить ошибки</button>
+        <button id="retry-all" class="secondary">Пройти заново</button>
+        <button id="result-home" class="text-btn">Выбрать другую тему</button>
+      </div>
+      <div id="review-section" hidden>
+        <h2>Что стоит повторить</h2>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="image-dialog">
+    <button id="close-zoom" class="dialog-close" aria-label="Закрыть изображение">×</button>
+    <img id="large-image" alt="Увеличенное изображение для вопроса">
+  </dialog>
+  <footer>История искусства · самостоятельная подготовка</footer>
+</body>
+</html>
